@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Automation Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .workflow {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .workflow h2 {
+            margin-bottom: 18px;
+        }
+
+        .workflow ol {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>DevOps Automation Dashboard</h1>
+        <p>Docker + Jenkins + GitHub Integration</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Welcome to the CI/CD Automation Project</h2>
+            <p>A simple demonstration of automated application deployment.</p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <h2>GitHub</h2>
+                <p>Stores and manages the application source code for version control.</p>
+            </div>
+
+            <div class="card">
+                <h2>Jenkins</h2>
+                <p>Automates the continuous integration and continuous deployment pipeline.</p>
+            </div>
+
+            <div class="card">
+                <h2>Docker</h2>
+                <p>Packages the application into a container for consistent execution.</p>
+            </div>
+
+        </section>
+
+        <section class="workflow">
+            <h2>CI/CD Pipeline Workflow</h2>
+            <ol>
+                <li>Pull source code from GitHub.</li>
+                <li>Build the Docker image.</li>
+                <li>Deploy the application in a Docker container.</li>
+                <li>Verify successful deployment.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <footer>
+        Minor Project 04 | Docker and Jenkins Automation
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        skipDefaultCheckout(true)
+    }
+
+    environment {
+        IMAGE_NAME = 'devops-dashboard'
+        CONTAINER_NAME = 'devops-dashboard'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Pulling source code from GitHub...'
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Docker image...'
+                sh '''
+                    docker build \
+                    -t ${IMAGE_NAME}:latest \
+                    -f Minor-Project-04/Docker-Jenkins-Automation/Dockerfile \
+                    Minor-Project-04/Docker-Jenkins-Automation
+                '''
+            }
+        }
+
+        stage('Deploy Container') {
+            steps {
+                echo 'Deploying application container...'
+                sh '''
+                    docker rm -f ${CONTAINER_NAME} || true
+
+                    docker run -d \
+                    --name ${CONTAINER_NAME} \
+                    --restart unless-stopped \
+                    -p 8082:80 \
+                    ${IMAGE_NAME}:latest
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                echo 'Checking application container...'
+                sh '''
+                    docker inspect \
+                    --format='{{.State.Running}}' \
+                    ${CONTAINER_NAME} | grep -q true
+                '''
+                echo 'Application deployed successfully!'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'CI/CD Pipeline failed. Check the console output.'
+        }
+    }
+}
