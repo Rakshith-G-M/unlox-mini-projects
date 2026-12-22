@@ -2,7 +2,7 @@
 
 A collection of academic minor projects completed as part of the **Cloud Computing & DevOps Training Program at Unlox**.
 
-This repository documents hands-on exercises and practical implementations using Amazon Web Services (AWS), focusing on cloud infrastructure, networking, server deployment, storage and identity management.
+This repository documents hands-on exercises and practical implementations covering cloud infrastructure, networking, storage, identity management, containerization, and CI/CD automation.
 
 ## 📚 Projects
 
@@ -21,6 +21,8 @@ This repository documents hands-on exercises and practical implementations using
 
 📄 **Documentation:** `Minor-Project-01/minor-project-01.pdf`
 
+---
+
 ### 02. Secure AWS Network Infrastructure Using VPC
 
 **Objective:** Design and implement a secure AWS network infrastructure using Virtual Private Cloud (VPC) and its networking components.
@@ -36,6 +38,8 @@ This repository documents hands-on exercises and practical implementations using
 - Multi-tier network architecture
 
 📄 **Documentation:** `Minor-Project-02/minor-project-02.pdf`
+
+---
 
 ### 03. AWS IAM – Roles, Policies & Permission Best Practices
 
@@ -54,6 +58,32 @@ This repository documents hands-on exercises and practical implementations using
 
 📄 **Documentation:** `Minor-Project-03/minor-project-03.pdf`
 
+---
+
+### 04. Docker & Jenkins – CI/CD Pipeline Automation Using GitHub
+
+**Objective:** Build and deploy a containerized web application through an automated CI/CD pipeline using Jenkins, Docker, and GitHub.
+
+**Concepts Covered:**
+- Docker installation and containerization
+- Dockerfile creation
+- Building and managing Docker images
+- Jenkins installation and configuration
+- Jenkins Pipeline using Jenkinsfile
+- GitHub repository integration
+- Automated source code checkout
+- Docker image building through Jenkins
+- Automated container deployment
+- CI/CD pipeline execution and verification
+
+**Technologies Used:** Docker, Jenkins, GitHub, Nginx, HTML, Groovy
+
+📂 **Project Files:** `Minor-Project-04/Docker-Jenkins-Automation/`
+
+📸 **Project Evidence:** `Minor-Project-04/Project-Evidence/`
+
+---
+
 ## 🛠️ Technologies & Services
 
 | Category | Technologies |
@@ -63,9 +93,13 @@ This repository documents hands-on exercises and practical implementations using
 | Storage | Amazon S3 |
 | Networking | VPC, Subnets, Route Tables |
 | Security | IAM, Security Groups, NACLs, MFA |
+| Containerization | Docker |
+| CI/CD | Jenkins |
+| Version Control | Git, GitHub |
 | Web Server | Nginx |
-| Operating System | Amazon Linux 2023 |
+| Operating System | Amazon Linux 2023, macOS |
 | Connectivity | SSH |
+| Scripting | Groovy, Shell |
 
 ## 🎯 Learning Outcomes
 
@@ -76,7 +110,10 @@ Through these projects, I gained practical exposure to:
 - Designing secure cloud networking environments.
 - Managing user identities, roles and permissions.
 - Implementing cloud security best practices.
-- Understanding the fundamentals of cloud infrastructure management.
+- Containerizing applications using Docker.
+- Automating application builds and deployments using Jenkins.
+- Integrating GitHub with CI/CD workflows.
+- Understanding the fundamentals of cloud infrastructure and DevOps automation.
 
 ## 📁 Repository Structure
 
@@ -87,8 +124,17 @@ Through these projects, I gained practical exposure to:
 │   └── minor-project-01.pdf
 ├── Minor-Project-02/
 │   └── minor-project-02.pdf
-└── Minor-Project-03/
-    └── minor-project-03.pdf
+├── Minor-Project-03/
+│   └── minor-project-03.pdf
+└── Minor-Project-04/
+    ├── Docker-Jenkins-Automation/
+    │   ├── index.html
+    │   ├── Dockerfile
+    │   ├── Dockerfile.jenkins
+    │   ├── Jenkinsfile
+    │   └── README.md
+    └── Project-Evidence/
+        └── Project screenshots
 ```
 
 ## 🎓 About
