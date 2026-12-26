@@ -68,6 +68,20 @@ pipeline {
                  }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                dir('minor-project-05') {
+                sh 'docker build -t minor-project-05:local .'
+                }
+            }
+        }
+
+        stage('Trivy Image Scan') {
+            steps {
+                sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL minor-project-05:local'
+            }
+        }
     }
 
     post {
