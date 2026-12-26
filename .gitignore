@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/tfplan
+jenkins_home/
+jenkins_home_backup_*.tar.gz
+.env
+.env.*
+!.env.example

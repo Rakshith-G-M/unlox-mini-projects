@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minor-project-05
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minor-project-05
+  template:
+    metadata:
+      labels:
+        app: minor-project-05
+    spec:
+      containers:
+        - name: react-app
+          image: docker.io/rakshith5513/minor-project-05:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
