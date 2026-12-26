@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -16,25 +17,33 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'npm ci'
+                dir('minor-project-05') {
+                    sh 'npm ci'
+                }
             }
         }
 
         stage('Unit Testing') {
             steps {
-                sh 'npm run test:ci'
+                dir('minor-project-05') {
+                    sh 'npm run test:ci'
+                }
             }
         }
 
         stage('Code Linting') {
             steps {
-                sh 'npm run lint'
+                dir('minor-project-05') {
+                    sh 'npm run lint'
+                }
             }
         }
 
         stage('Build React Application') {
             steps {
-                sh 'npm run build'
+                dir('minor-project-05') {
+                    sh 'npm run build'
+                }
             }
         }
     }
