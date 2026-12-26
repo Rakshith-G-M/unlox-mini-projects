@@ -69,10 +69,11 @@ pipeline {
             }
         }
 
+        
         stage('Docker Build') {
             steps {
                 dir('minor-project-05') {
-                sh 'docker build -t minor-project-05:local .'
+                    sh 'docker build -t minor-project-05:local .'
                 }
             }
         }
@@ -82,6 +83,26 @@ pipeline {
                 sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL minor-project-05:local'
             }
         }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_TOKEN'
+                )]) {
+                    sh '''
+                        echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+                        docker tag minor-project-05:local docker.io/rakshith5513/minor-project-05:${BUILD_NUMBER}
+                        docker tag minor-project-05:local docker.io/rakshith5513/minor-project-05:latest
+                        docker push docker.io/rakshith5513/minor-project-05:${BUILD_NUMBER}
+                        docker push docker.io/rakshith5513/minor-project-05:latest
+                        docker logout
+                    '''
+                }
+            }
+        }
+
     }
 
     post {
