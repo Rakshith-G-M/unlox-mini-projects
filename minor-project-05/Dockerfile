@@ -1,4 +1,3 @@
-
 # Stage 1: Build React application
 FROM node:22-alpine AS build
 
@@ -10,10 +9,11 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-
-
 # Stage 2: Serve application using Nginx
 FROM nginx:alpine
+
+# Update Alpine packages to include security fixes
+RUN apk update && apk upgrade --no-cache
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
